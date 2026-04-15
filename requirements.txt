@@ -1,0 +1,6 @@
+streamlit
+xlrd
+xlutils
+xlwt
+pandas
+openpyxl
