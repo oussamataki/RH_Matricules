@@ -2,68 +2,53 @@
 
 Cette application web permet de remplacer automatiquement les matricules dans les fichiers de pointage Excel par les codes MAT du fichier de référence CSV.
 
-## 📋 Prérequis
+## 🌐 Utiliser l'application en ligne (Recommandé)
 
-- Python 3.6 ou supérieur
-- Les fichiers suivants doivent être présents dans le même dossier :
-  - `app.py` (l'application)
-  - `MATRICULES.csv` (fichier de référence des matricules)
+Accédez directement à l'application déployée sur Streamlit Cloud :
 
-## 🚀 Installation sur un nouveau PC
+👉 **[https://rh-matricules.streamlit.app](https://rh-matricules.streamlit.app)**
 
-### Étape 1 : Installer Python
+Aucune installation requise - ouvrez simplement le lien dans votre navigateur et uploadez votre fichier Excel.
 
-Si Python n'est pas installé :
-1. Téléchargez Python depuis https://www.python.org/downloads/
-2. Installez Python en cochant **"Add Python to PATH"**
+---
 
-### Étape 2 : Installer les dépendances
+## 💻 Installation locale (Streamlit)
 
-Ouvrez une invite de commande (cmd) dans le dossier de l'application et exécutez :
+### Prérequis
 
-```bash
-pip install flask xlrd xlutils xlwt
-```
+- Python 3.8 ou supérieur
 
-Ou utilisez le fichier d'installation inclus :
+### Étape 1 : Installer les dépendances
 
 ```bash
-install_requirements.bat
+pip install -r requirements.txt
 ```
 
-### Étape 3 : Lancer l'application
+### Étape 2 : Lancer l'application
 
-**Option 1 - Utiliser le fichier batch (recommandé) :**
-```
-Double-cliquez sur start_app.bat
-```
-
-**Option 2 - En ligne de commande :**
 ```bash
-python app.py
+streamlit run streamlit_app.py
 ```
 
-### Étape 4 : Accéder à l'application
+### Étape 3 : Accéder à l'application
 
-Ouvrez votre navigateur web et allez à l'adresse :
-```
-http://localhost:5000
-```
+Ouvrez votre navigateur à l'adresse affichée (généralement `http://localhost:8501`)
+
+---
 
 ## 📖 Comment utiliser l'application
 
-1. **Ouvrez l'application** dans votre navigateur (http://localhost:5000)
-
-2. **Uploadez votre fichier Excel** de pointage :
+1. **Uploadez votre fichier Excel** de pointage :
    - Glissez-déposez le fichier dans la zone prévue
-   - Ou cliquez pour sélectionner le fichier
+   - Ou cliquez pour sélectionner le fichier (.xls uniquement)
 
-3. **Cliquez sur "Traiter le fichier"**
+2. **Cliquez sur "Traiter le fichier"**
 
-4. **Téléchargez le fichier traité** :
-   - Le téléchargement démarre automatiquement
+3. **Téléchargez le fichier traité** :
    - Le fichier de sortie conserve le même formatage que l'original
    - Seule la colonne "Matricule" est modifiée
+
+---
 
 ## 🔧 Fonctionnement
 
@@ -71,46 +56,26 @@ L'application :
 - Lit le fichier Excel de pointage uploadé
 - Compare les noms et prénoms avec le fichier `MATRICULES.csv`
 - Remplace la colonne "Matricule" par le code "MAT" correspondant
+- Utilise un algorithme de correspondance fuzzy (normalisation, variations de nom, ordre inversé)
 - Conserve tous les employés non trouvés avec leur ancien matricule
 - Génère un rapport détaillé après traitement
 
-## 📁 Fichiers requis
+---
+
+## 📁 Structure des fichiers
 
 | Fichier | Description |
 |---------|-------------|
-| `app.py` | Application web Flask |
+| `streamlit_app.py` | Application principale (Streamlit) |
 | `MATRICULES.csv` | Fichier de référence (MAT, NOMS, PRENOMS) |
-| `start_app.bat` | Script de démarrage rapide |
-| `install_requirements.bat` | Script d'installation des dépendances |
+| `requirements.txt` | Dépendances Python |
+| `.streamlit/config.toml` | Configuration Streamlit |
 
-## 🌐 Accès depuis un autre PC sur le réseau
+### Ancienne version Flask (non maintenue)
 
-Pour rendre l'application accessible depuis d'autres PC sur le réseau local :
+Les fichiers `app.py`, `install_requirements.bat`, et `start_app.bat` sont conservés pour référence mais ne sont plus activement maintenus.
 
-1. Modifiez la ligne dans `app.py` :
-   ```python
-   app.run(debug=False, host='0.0.0.0', port=5000)
-   ```
-
-2. Trouvez l'adresse IP de votre PC (commande : `ipconfig`)
-
-3. Les autres utilisateurs peuvent accéder à :
-   ```
-   http://<VOTRE_IP>:5000
-   ```
-
-## 🛠️ Dépannage
-
-### Le serveur ne démarre pas
-- Vérifiez que Python est installé
-- Vérifiez que les dépendances sont installées (`pip list`)
-
-### Erreur "Port already in use"
-- Un autre programme utilise le port 5000
-- Modifiez le port dans `app.py` : `app.run(..., port=5001)`
-
-### Le fichier CSV n'est pas trouvé
-- Assurez-vous que `MATRICULES.csv` est dans le même dossier que `app.py`
+---
 
 ## 📊 Statistiques
 
@@ -119,6 +84,20 @@ Après chaque traitement, l'application affiche :
 - Nombre de matricules remplacés
 - Nombre d'employés non trouvés
 - Liste détaillée des employés non trouvés
+
+---
+
+## 🛠️ Dépannage
+
+### Erreur "Colonne Matricule non trouvée"
+- Vérifiez que votre fichier Excel contient une colonne nommée "Matricule" (première ligne)
+
+### Erreur "MATRICULES.csv non trouvé"
+- Assurez-vous que `MATRICULES.csv` est présent dans le même dossier que `streamlit_app.py`
+
+### Le fichier ne se télécharge pas
+- Vérifiez que le fichier est au format `.xls` (pas `.xlsx`)
+- Taille maximale : 16 MB
 
 ---
 
